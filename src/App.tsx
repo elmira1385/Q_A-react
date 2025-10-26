@@ -1,24 +1,26 @@
 import { useState } from 'react'
+import Section from './Components/Section';
 
 
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  const [open,setopen]=useState<number|null>(null)
+  const toggle=(Number:number)=>{
+   if(open===Number){
+    setopen(null)
+   }else{
+    setopen(Number)
+   }
+  }
   return (
-    <div className="flex flex-col justify-center items-center h-full">
+    <div className="flex flex-col justify-center items-center h-full gap-10">
       <div>
         <p className="text-[#c59d5f] text-[40px] colorp">General Questions</p>
       </div>
-      <div className="flex flex-col justify-between items-center gap-4">
-        <div className="flex justify-between bg-white p-4 items-center shadow-md shadow-[#c59d5f] w-[620px]">
-          <p className="tracking-[0.25rem]">
-            do you accept all major credit cards?
-          </p>
-          <p className="flex justify-center items-center text-2xl bg-white px-1 border-2 text-[#c59d5f] border-[#c59d5f] ">
-            +
-          </p>
-        </div>
+      <div className="flex flex-col gap-3 ">
+        <Section doWork={()=>toggle(1)} situation={open===1} title="Do you accept all major credit cards?"/>
+        <Section doWork={()=>toggle(2)} situation={open===2} title="Do you suppport local farmers?"/>
+        <Section doWork={()=>toggle(3)} situation={open===3} title="Ddo you use organic ingredients?"/>
       </div>
     </div>
   );
